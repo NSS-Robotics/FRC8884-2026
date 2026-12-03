@@ -79,15 +79,15 @@ public class ShooterHood extends SubsystemBase {
         if (rotations < getRotations()) {
             slot = 2;
         }
-        hoodMotor.setControl(pv.withPosition(-rotations).withSlot(slot));
+        hoodMotor.setControl(pv.withPosition(rotations).withSlot(slot));
     }
 
     public double getRotations() {
-        return -hoodMotor.getPosition().getValueAsDouble();
+        return hoodMotor.getPosition().getValueAsDouble();
     }
 
     public void setDegrees() {
-        degrees = Math.max(Math.min(Constants.Hood.maxHoodAngle, degrees), 0) + manualOffset;
+        degrees = Math.max(Math.min(Constants.Hood.maxHoodAngle, degrees), 0.0) + manualOffset;
 
         double rotations = degrees * Constants.Hood.gearRatio / 360;
         setRotations(rotations);
@@ -95,23 +95,9 @@ public class ShooterHood extends SubsystemBase {
 
     public void alignHoodtoHub(double distance) {
         double angle;
-        double d = Math.min(distance, 4);
+        double d = Math.min(distance, 6);
 
-        // if (d <= 5.5) {
-        //     // angle = 0.138*Math.pow(d, 4) - 1.89*Math.pow(d, 3) + 8.48*Math.pow(d, 2) - 11.1*d + 4.53;
-        //     // angle = 0.0656*Math.pow(d, 4) - 0.862*Math.pow(d, 3) + 3.39*Math.pow(d, 2) - 1.1*d -1.45;
-        //     angle = 0.102 * Math.pow(d, 3) - 1.32 *  Math.pow(d,2) + 7.54 * d - 6.5;
-
-        // } else {
-        //     angle = 0.15 * Math.pow(d, 3) - 2.68 * Math.pow(d, 2) + 16.77 * d - 26.51;
-        // }
-
-        // angle = -0.0104 * Math.pow(d, 4) + 0.231 * Math.pow(d, 3)  - 1.87 * Math.pow(d, 2) + 8.46 * d - 7.02;
-        // //offset for new hood being higher
-        // angle = angle - 1.0;
-
-        // angle = -10.6 + 26.9*d - 16.3*d*d + 5.07*d*d*d - 0.606*d*d*d*d; // jun 1 2026 for gr9 night
-        angle = -0.5 + 4*d; // jun 2 2026 for gr9 night - why is it a line...
+        angle = 0.39*Math.pow(d,3) - 4.89 * Math.pow(d, 2) + 21.18 * d - 16.04;
 
         angle = Math.max(Math.min(Constants.Hood.maxHubHoodAlign, angle), Constants.Hood.minHoodAngle);
         SmartDashboard.putNumber("HOOD ANGLE", angle);

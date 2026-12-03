@@ -162,8 +162,8 @@ public class RobotContainer {
         operatorController.povUp().onTrue(new InstantCommand(() -> turret.manualOffsetX -= 0.05));
         operatorController.povRight().onTrue(new InstantCommand(() -> turret.manualOffsetY += 0.05));
         operatorController.povLeft().onTrue(new InstantCommand(() -> turret.manualOffsetY -= 0.05));
-        operatorController.back().onTrue(new InstantCommand(intakePivot::zeroIntake));
-        operatorController.start().onTrue(new InstantCommand(shooterHood::zeroHood));
+        driverController.back().onTrue(new InstantCommand(intakePivot::zeroIntake));
+        driverController.start().onTrue(new InstantCommand(shooterHood::zeroHood));
 
         driverController.leftBumper().whileTrue(new IntakeUnjam(this));
         driverController.leftTrigger(0.3).whileTrue(new RunIntake(this, 4500));

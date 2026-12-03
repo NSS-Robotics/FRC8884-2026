@@ -73,14 +73,14 @@ public class Turret extends SubsystemBase {
 
         CANcoderConfiguration encoderConfig = new CANcoderConfiguration();
         encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
-        // encoderConfig.MagnetSensor.MagnetOffset = Constants.Turret.encoderOffset;
+        encoderConfig.MagnetSensor.MagnetOffset = Constants.Turret.encoderOffset;
         encoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = 0.5;
         turretEncoder.clearStickyFaults();
         turretEncoder.getConfigurator().apply(encoderConfig);
 
         TalonFXConfiguration turretMotorConfig = new TalonFXConfiguration();
         turretMotorConfig.Feedback.FeedbackRemoteSensorID = turretEncoder.getDeviceID();
-        turretMotorConfig.Feedback.FeedbackSensorSource = FeedbackSensorSourceValue.SyncCANcoder;
+        turretMotorConfig.Feedback.FeedbackSensorSource = FeedbackSensorSourceValue.FusedCANcoder;
         turretMotorConfig.Feedback.RotorToSensorRatio = Constants.Turret.motorToEncoderRatio; 
         turretMotorConfig.Feedback.SensorToMechanismRatio = Constants.Turret.gearRatioWithAbsoluteEncoder;
         turretMotorConfig.TorqueCurrent.withPeakForwardTorqueCurrent(40).withPeakReverseTorqueCurrent(-40);
