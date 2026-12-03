@@ -29,6 +29,11 @@ public class Robot extends TimedRobot {
     rob = new RobotContainer();
     driverController = rob.driverController.getHID();
     operatorController = rob.operatorController.getHID();
+    if(rob.isRed()) {
+      rob.drivetrain.resetRotation(new Rotation2d(0));
+    } else {
+      rob.drivetrain.resetRotation(new Rotation2d(Math.PI));
+    }
   }
 
   @Override
@@ -39,13 +44,7 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void disabledInit() {
-    if(rob.isRed()) {
-      rob.drivetrain.resetRotation(new Rotation2d(0));
-    } else {
-      rob.drivetrain.resetRotation(new Rotation2d(Math.PI));
-    }
-  }
+  public void disabledInit() {}
 
   @Override
   public void disabledPeriodic() {
