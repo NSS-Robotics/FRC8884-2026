@@ -114,13 +114,10 @@ public class Flywheels extends SubsystemBase {
     }
 
     public double rpmToHub(double distance) {
-        double d = Math.min(distance, 9);
+        double d = Math.min(distance, 6);
 
-        if (d > 3.0) {
-            d -= 0.1;
-        }
-
-        double ans = -1.83 * Math.pow(d, 4) + 34.3 * Math.pow(d, 3) - 231 * Math.pow(d, 2) + 859 * d + 1535;
+        double ans = 24.77*Math.pow(d, 2) + 84.17 * d + 1893.53 + 50;
+        
         return Math.max(Math.min(ans, 3700), 0);
     }
 
