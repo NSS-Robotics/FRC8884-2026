@@ -150,21 +150,21 @@ public class RobotContainer {
         /* longer commands */
         // operatorController.rightTrigger().whileTrue(new FlywheelShoot(this));
         // operatorController.rightBumper().whileTrue(new RunSpindexer(this));
-        operatorController.rightBumper().whileTrue(
+        driverController.rightBumper().whileTrue(
             new ParallelCommandGroup(
                 new FlywheelShoot(this),
                 new RunSpindexer(this)
             )
         );
-        operatorController.leftBumper().whileTrue(new IntakeUnjam(this));
+        driverController.leftBumper().whileTrue(new IntakeUnjam(this));
         operatorController.b().whileTrue(new Unjam(this));
         
         operatorController.povDown().onTrue(new InstantCommand(() -> turret.manualOffsetX += 0.05));
         operatorController.povUp().onTrue(new InstantCommand(() -> turret.manualOffsetX -= 0.05));
         operatorController.povRight().onTrue(new InstantCommand(() -> turret.manualOffsetY += 0.05));
         operatorController.povLeft().onTrue(new InstantCommand(() -> turret.manualOffsetY -= 0.05));
-        operatorController.back().onTrue(new InstantCommand(intakePivot::zeroIntake));
-        operatorController.start().onTrue(new InstantCommand(shooterHood::zeroHood));
+        driverController.back().onTrue(new InstantCommand(intakePivot::zeroIntake));
+        driverController.start().onTrue(new InstantCommand(shooterHood::zeroHood));
 
         driverController.leftTrigger(0.3).whileTrue(new RunIntake(this, 4500));
         driverController.povUp().whileTrue(new Snap(this, 5, 179));
@@ -172,7 +172,7 @@ public class RobotContainer {
         driverController.povDown().whileTrue(new Snap(this, 5, 0)); 
         driverController.povRight().whileTrue(new Snap(this, 5, -90));
         driverController.b().whileTrue(new RunIntake(this, -6000));
-        driverController.leftBumper().whileTrue(drivetrain.applyRequest(() -> xLockWheels));
+        // driverController.leftBumper().whileTrue(drivetrain.applyRequest(() -> xLockWheels));
         // driverController.leftBumper().onTrue(new Align(this, Autoes.Waypoints.leftNeutralShootPos, 0.1));
     }
 

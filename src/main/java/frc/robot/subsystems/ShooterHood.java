@@ -79,11 +79,11 @@ public class ShooterHood extends SubsystemBase {
         if (rotations < getRotations()) {
             slot = 2;
         }
-        hoodMotor.setControl(pv.withPosition(-rotations).withSlot(slot));
+        hoodMotor.setControl(pv.withPosition(rotations).withSlot(slot));
     }
 
     public double getRotations() {
-        return -hoodMotor.getPosition().getValueAsDouble();
+        return hoodMotor.getPosition().getValueAsDouble();
     }
 
     public void setDegrees() {
