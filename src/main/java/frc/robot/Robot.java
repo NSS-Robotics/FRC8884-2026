@@ -7,6 +7,7 @@ package frc.robot;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.GenericHID.RumbleType;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -28,9 +29,6 @@ public class Robot extends TimedRobot {
     rob = new RobotContainer();
     driverController = rob.driverController.getHID();
     operatorController = rob.operatorController.getHID();
-
-    LimelightHelpers.SetIMUMode("limelight-front", 1);
-    LimelightHelpers.SetIMUMode("limelight-side", 1);
   }
 
   @Override
@@ -41,12 +39,19 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void disabledInit() {}
+  public void disabledInit() {
+    if(rob.isRed()) {
+      rob.drivetrain.resetRotation(new Rotation2d(0));
+    } else {
+      rob.drivetrain.resetRotation(new Rotation2d(Math.PI));
+    }
+  }
 
   @Override
   public void disabledPeriodic() {
     LimelightHelpers.SetIMUMode("limelight-front", 1);
     LimelightHelpers.SetIMUMode("limelight-side", 1);
+    LimelightHelpers.SetIMUMode("limelight-left", 1);
   }
 
   @Override
@@ -54,8 +59,9 @@ public class Robot extends TimedRobot {
 
   @Override
   public void autonomousInit() {
-    // LimelightHelpers.SetIMUMode("limelight-front", 4);
-    // LimelightHelpers.SetIMUMode("limelight-side", 4);
+    LimelightHelpers.SetIMUMode("limelight-front", 4);
+    LimelightHelpers.SetIMUMode("limelight-side", 4);
+    LimelightHelpers.SetIMUMode("limelight-left", 4);
 
     rob.isShooting = true;
     // rob.flywheels.rpmToRest();
@@ -88,8 +94,9 @@ public class Robot extends TimedRobot {
     rob.turret.autoShoot = false;
     rob.shooterHood.disableAutoDecap();
 
-    LimelightHelpers.SetIMUMode("limelight-front", 0);
-    LimelightHelpers.SetIMUMode("limelight-side", 0);
+    LimelightHelpers.SetIMUMode("limelight-front", 4);
+    LimelightHelpers.SetIMUMode("limelight-side", 4);
+    LimelightHelpers.SetIMUMode("limelight-left", 4);
   }
 
   @Override
