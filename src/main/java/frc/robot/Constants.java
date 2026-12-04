@@ -172,4 +172,12 @@ public class Constants {
 
         public static final int spindexerMotorID = 30;
     }
+
+    public static class LimelightNames{
+        // names for all of the limelights on the robot.
+        public static final String front = "front";
+        public static final String left = "left";
+        public static final String side = "side";
+        public static final String[] all = {front, left, side};
+    }
 }

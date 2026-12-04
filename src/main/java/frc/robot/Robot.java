@@ -13,7 +13,8 @@ import edu.wpi.first.wpilibj.GenericHID.RumbleType;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import frc.lib.LimelightHelpers;
+import frc.robot.commands.ZeroGyro;
+import frc.robot.subsystems.Limelight;
 
 public class Robot extends TimedRobot {
   private Command m_autonomousCommand;
@@ -29,11 +30,12 @@ public class Robot extends TimedRobot {
     rob = new RobotContainer();
     driverController = rob.driverController.getHID();
     operatorController = rob.operatorController.getHID();
-    if(rob.isRed()) {
-      rob.drivetrain.resetRotation(new Rotation2d(0));
-    } else {
-      rob.drivetrain.resetRotation(new Rotation2d(Math.PI));
-    }
+    // this should prefferably be done in Autos, temporarily here for testing purposes, shouldnt affect anything since autos will just override it.
+    // To-Do: add a toggle to switch between these on smartdashboard.
+    CommandScheduler.getInstance().schedule(new ZeroGyro(rob));
+
+    // seed limelight internal IMU to swerve odometry (whatever number is set above)
+    Limelight.setIMUMode(1);
   }
 
   @Override
@@ -47,21 +49,13 @@ public class Robot extends TimedRobot {
   public void disabledInit() {}
 
   @Override
-  public void disabledPeriodic() {
-    LimelightHelpers.SetIMUMode("limelight-front", 1);
-    LimelightHelpers.SetIMUMode("limelight-side", 1);
-    LimelightHelpers.SetIMUMode("limelight-left", 1);
-  }
+  public void disabledPeriodic() {}
 
   @Override
   public void disabledExit() {}
 
   @Override
   public void autonomousInit() {
-    LimelightHelpers.SetIMUMode("limelight-front", 4);
-    LimelightHelpers.SetIMUMode("limelight-side", 4);
-    LimelightHelpers.SetIMUMode("limelight-left", 4);
-
     rob.isShooting = true;
     // rob.flywheels.rpmToRest();
     m_autonomousCommand = rob.getAutonomousCommand();
@@ -69,6 +63,10 @@ public class Robot extends TimedRobot {
     if (m_autonomousCommand != null) {
       m_autonomousCommand.schedule();
     }
+
+    // Move to internal Gyros + Extenal Correction (with swerve odometry)
+    // Mode 3 might also work (uses mt1 to correct)
+    Limelight.setIMUMode(4);
   }
 
   @Override
@@ -93,9 +91,9 @@ public class Robot extends TimedRobot {
     rob.turret.autoShoot = false;
     rob.shooterHood.disableAutoDecap();
 
-    LimelightHelpers.SetIMUMode("limelight-front", 4);
-    LimelightHelpers.SetIMUMode("limelight-side", 4);
-    LimelightHelpers.SetIMUMode("limelight-left", 4);
+    // Move to internal Gyros + Extenal Correction (with swerve odometry)
+    // Mode 3 might also work (uses mt1 to correct)
+    Limelight.setIMUMode(4);
   }
 
   @Override

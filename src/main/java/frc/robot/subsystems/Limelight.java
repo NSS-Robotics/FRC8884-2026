@@ -9,6 +9,7 @@ import edu.wpi.first.util.datalog.IntegerLogEntry;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.lib.LimelightHelpers;
+import frc.robot.Constants;
 import frc.robot.RobotContainer;
 
 public class Limelight extends SubsystemBase {
@@ -46,9 +47,9 @@ public class Limelight extends SubsystemBase {
     }
 
     public void updateOdometry() {
-        boolean useMegaTag2 = true;
-
-        if (!useMegaTag2) {
+        boolean useMegaTag2 = SmartDashboard.getBoolean("use megatag2", true);
+        
+        if (!useMegaTag2) { // should almost never use mt1, only in testing
             LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue(this.name);
 
             // if limelight can't read any data, ignore
@@ -76,11 +77,11 @@ public class Limelight extends SubsystemBase {
             if (!shouldRejectUpdate) {
                 swerve.addVisionMeasurement(mt1.pose, mt1.timestampSeconds);
             }
-        } else {
+        } else { // use MegaTag2 if possible
             LimelightHelpers.SetRobotOrientation(
                 name,
-                swerve.getPoseMeters().getRotation().getDegrees(),
-                // swerve.getPigeon2().getAngularVelocityZWorld().getValueAsDouble(),
+                swerve.getState().Pose.getRotation().getDegrees(), // gets yaw from swerve odometry (resetRotation([angle]) to reset, should be done in autos)
+                // the below values are fine at 0, but you could get them from the pigeon
                 0,
                 0,
                 0,
@@ -134,23 +135,13 @@ public class Limelight extends SubsystemBase {
             pos[1], // Y
             Rotation2d.fromDegrees(pos[5]) // R
         );
+    }
 
-        // if (pos.length < 6) {
-        //     return;
-        // }
-
-        // String[] names = {
-        //     "llpos x",
-        //     "llpos y",
-        //     "llpos z",
-        //     "llrot x",
-        //     "llrot y",
-        //     "llrot z",
-        // };
-
-        // for (int i = 0; i < names.length; i++) {
-        //     SmartDashboard.putNumber(name + ' ' + names[i], pos[i]);
-        // }
+    public static void setIMUMode(int mode){
+        // set the IMU mode for ALL limelights on the robot.
+        for(String name : Constants.LimelightNames.all){
+            LimelightHelpers.SetIMUMode("limelight-" + name, mode);
+        }
     }
 
     @Override

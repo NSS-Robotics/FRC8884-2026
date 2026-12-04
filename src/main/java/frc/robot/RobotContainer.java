@@ -11,7 +11,6 @@ import java.util.Optional;
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
-import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 
 import edu.wpi.first.cameraserver.CameraServer;
@@ -31,7 +30,6 @@ import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.lib.Autoes;
 import frc.lib.FuelSim;
-import frc.lib.LimelightHelpers;
 import frc.robot.commands.*;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.*;
@@ -60,9 +58,9 @@ public class RobotContainer {
     public final DataLog log = DataLogManager.getLog();;
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
-    public final Limelight limelightFront = new Limelight(this, "front");
-    public final Limelight limelightSide = new Limelight(this, "side");
-    public final Limelight limelightLeft = new Limelight(this, "left");
+    public final Limelight limelightFront = new Limelight(this, Constants.LimelightNames.front);
+    public final Limelight limelightSide = new Limelight(this, Constants.LimelightNames.side);
+    public final Limelight limelightLeft = new Limelight(this, Constants.LimelightNames.left);
     public final IntakePivot intakePivot = new IntakePivot(this);
     public final Intake intake = new Intake();
     public final Spindexer spindexer = new Spindexer();
@@ -143,7 +141,7 @@ public class RobotContainer {
         drivetrain.registerTelemetry(logger::telemeterize);
 
         /* instant commands */
-        driverController.start().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric)); // zero gyro
+        driverController.start().onTrue(new ZeroGyro(this)); // zero gyro
         driverController.x().onTrue(new InstantCommand(() -> intakePivot.setPosition(-0.5)));
         driverController.a().onTrue(new InstantCommand(() -> intakePivot.setPosition(15.3)));
 

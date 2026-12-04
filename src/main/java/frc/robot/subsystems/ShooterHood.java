@@ -234,7 +234,7 @@ public class ShooterHood extends SubsystemBase {
         double sotmVI[] = rob.turret.sotmPredictVelocityIteration(swerve.getPoseMeters(), rob.turret.getDistanceToTarget(),
                 rob.isRed() ? Constants.targetPositionRed : Constants.targetPositionBlue, true);
 
-        if (rob.isShooting && !willGetDecapitated()) {
+        if (!willGetDecapitated()) {
             if (rob.turret.isInAllianceZone()) {
                 alignHoodtoHub(sotmVI[0]);
             } else {
